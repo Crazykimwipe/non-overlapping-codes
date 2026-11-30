@@ -2,6 +2,15 @@
 
 [論文PDF](paper.pdf) · [Geminiで推敲](REVIEW.md) · [この版の DOI](https://doi.org/10.5281/zenodo.24690063) · [English](README.md) · [先行研究と原文](related-work.md)
 
+## 関連論文
+
+主論文は語長を伸ばしたときの最適な先頭定数を達成する構成を与えます。閾値論文は語長を固定して文字数を変え、二次項論文は再び語長を伸ばしたときの構成の密度を詳しく評価します。
+
+- [アルファベットの最小閾値](https://github.com/Crazykimwipe/non-overlapping-code-thresholds/blob/main/README.ja.md) · [版別 DOI](https://doi.org/10.5281/zenodo.24690071). 語長を固定したとき、単純な分割構成が常に最適になる最小の文字数を決定します。
+- [正の対数補正](https://github.com/Crazykimwipe/non-overlapping-codes-second-order/blob/main/README.ja.md) · [版別 DOI](https://doi.org/10.5281/zenodo.24690069). アルファベットを固定し、極限密度に対して正の対数補正をもつ符号を構成します。
+
+## 概要
+
 0 と 1 の列でメッセージを送り続けるとき、途中から読み始めてもメッセージの境界を識別したい。そこで「ある符号語の先頭の何文字かが、どの符号語の末尾とも一致しない」という条件を課します。比べるのは 1 文字以上、符号語の長さ未満の部分で、同じ符号語どうしも対象です。この条件で、長さ $n$ の異なるメッセージをいくつ使えるでしょうか。
 
 使える文字の種類を $q$、最大メッセージ数を $S_n(q)$ とすると、固定したすべての $q\ge2$ について

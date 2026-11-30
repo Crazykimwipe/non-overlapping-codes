@@ -2,6 +2,15 @@
 
 [Paper (PDF)](paper.pdf) · [Review with Gemini](REVIEW.md) · [Version DOI](https://doi.org/10.5281/zenodo.24690063) · [日本語](README.ja.md) · [Prior results and the published question](related-work.md)
 
+## Companion papers
+
+The main paper gives an all-length construction as word length grows. The threshold paper fixes word length and varies the alphabet size. The second-order paper returns to growing word length and refines the construction's asymptotic density.
+
+- [Exact alphabet threshold](https://github.com/Crazykimwipe/non-overlapping-code-thresholds) · [Version DOI](https://doi.org/10.5281/zenodo.24690071). Determines the least alphabet size beyond which the elementary split construction is optimal at each fixed word length.
+- [Positive logarithmic correction](https://github.com/Crazykimwipe/non-overlapping-codes-second-order) · [Version DOI](https://doi.org/10.5281/zenodo.24690069). Gives an explicit construction with a positive logarithmic correction to the limiting density for fixed alphabets.
+
+## Overview
+
 How many different messages can you encode if the beginning of one codeword must never match the end of another, even when the two words are identical? For a fixed alphabet of size $q\ge2$, let $S_n(q)$ denote the largest possible number of length-$n$ words with this property. We give an explicit code at every sufficiently large length and prove
 
 $$
