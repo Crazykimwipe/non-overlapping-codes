@@ -1,17 +1,15 @@
 \FloatBarrier
-\section{Exceptional alphabets at length seven}\label{sec:length-seven}
-For length seven, $a^6(q-a)$ increases up to $6q/7$ and
-decreases thereafter. Thus $B_7(q)$ is attained at one of the integers
-adjacent to $6q/7$ in $[1,q-1]$.
+\subsection{Length seven}\label{sec:length-seven}
 
 \begin{theorem}\label{thm:seven}
-For every integer $q\ge2$, $S_7(q)=B_7(q)$ except at the six alphabet
-sizes listed in Table~\ref{tab:seven}. In particular, $q_0(7)=12$.
+At length seven the exceptional alphabet sizes are exactly
+$2,3,4,5,10,11$. Table~\ref{tab:seven} gives $S_7(q)$ at these six
+alphabets and a maximizing partition for each.
 \end{theorem}
 
 \begin{table}[htbp]
 \centering
-\caption{Exceptional alphabet sizes $q$ for length $7$ (where $S_7(q)>B_7(q)$), with maximizing left-part sizes.}\label{tab:seven}
+\caption{Exceptional alphabets at length seven and the left-part sizes of a maximum code.}\label{tab:seven}
 \begin{tabular}{rrrr}
 \toprule
 $q$ & $B_7(q)$ & $S_7(q)$ & $(\ell_1,\ell_2,\ell_3,\ell_4,\ell_5,\ell_6)$\\
@@ -26,118 +24,39 @@ $q$ & $B_7(q)$ & $S_7(q)$ & $(\ell_1,\ell_2,\ell_3,\ell_4,\ell_5,\ell_6)$\\
 \end{tabular}
 \end{table}
 
-Stanovnik, Mo\v{s}kon, and Mraz already computed $S_7(q)$ for
-$2\le q\le6$~\cite[Table~1]{smm}. Equality at multiples of seven also
-follows from Levenshtein's bound $S_7(q)\le 6^6q^7/7^7$~\cite{levenshtein}
-by taking $|I|=6q/7$. The finite computation below checks every alphabet
-up to Wu and Peng's bound.
-
-\subsection{Optimizing the nested partition}
-Use the recurrence \eqref{eq:partition} and choose the orientation $a=\ell_1\ge b=r_1>0$.
-At level two there are $ab$ words; fix $x=\ell_2$ and set $y=ab-x=r_2$.
-Level three then has $z=ay+bx$ words. Writing $u=\ell_3$ and $r_3=z-u$,
-level four has size
-\begin{equation}\label{eq:four}
- w_4=a(z-u)+xy+bu=K+du,\qquad K=az+xy,\quad d=b-a .
-\end{equation}
-Fix $a,x,u$. In $w_7$, the level-six split appears only as
-$ar_6+b\ell_6$; since $a\ge b$, we may set $\ell_6=0$ and $r_6=w_6$.
-Substituting $w_6$ from \eqref{eq:partition} gives
-\begin{align*}
- w_7={}&(a^2+x)r_5+(ab+y)\ell_5\\
-       &+(ax+u)r_4+(ay+z-u)\ell_4+au(z-u).
-\end{align*}
-Once the level-four split is chosen, $w_5$ is determined, so the first
-line is maximized by placing all $w_5$ words on the side with the larger
-coefficient. Set $T=\max\{a^2+x,ab+y\}$ and substitute $Tw_5$ using
-$w_5=ar_4+b\ell_4+x(z-u)+uy$; collecting the terms in $r_4$ and $\ell_4$
-yields
+\begin{proof}
+By reversal we may take $a=\ell_1\ge b=r_1=q-a$. Set $x=\ell_2$,
+$y=ab-x$, $u=\ell_3$, and $v=ay+bx-u$. Write
 \[
- (a(T+x)+u)r_4+(bT+ay+z-u)\ell_4+H(u),\qquad
- H(u)=(Tx+au)(z-u)+Tuy .
+ \begin{aligned}
+ W&=av+bu+xy, & T&=\max\{a^2+x,ab+y\},\\
+ && H&=\max\{a(T+x)+u,bT+ay+v\}.
+ \end{aligned}
 \]
-The objective is now linear in the level-four split. Assigning all $w_4$
-words either to the right or to the left gives the two candidates
-\begin{equation}\label{eq:quadratic}
-\begin{split}
- F_+(u)&=(a(T+x)+u)(K+du)+H(u),\\
- F_-(u)&=(bT+ay+z-u)(K+du)+H(u).
-\end{split}
+Here $W$ counts the words at level four, while $T$ and $H$ are the
+larger of the two coefficients at levels five and four after optimizing
+the levels above them. The length-seven row of \eqref{eq:shortmax}
+therefore gives the maximum for fixed $a,x,u$ as
+\begin{equation}\label{eq:seven-score}
+ HW+(Tx+au)v+Tyu .
 \end{equation}
-Each of these extremal assignments (at levels six, five, and four)
-corresponds to a valid partition, so the maximum code size for fixed
-$a,x$ is the larger of the maxima of $F_+(u)$ and $F_-(u)$ over integers
-$0\le u\le z$.
 
-Write either expression in \eqref{eq:quadratic} as
-$F(u)=(P+su)(K+du)+H(u)$ with $s\in\{1,-1\}$. Its quadratic coefficient
-is $-A$, where $A=a-sd$ equals $2a-b>0$ for $s=1$ and $b>0$ for $s=-1$.
-If $F(u)=-Au^2+Bu+C$, completing the square shows that $F$ is maximized
-over $\mathbb{Z}$ at a nearest integer to $B/(2A)$. Since
-$F(1)-F(0)=B-A$, a maximizing integer in $[0,z]$ is
-\begin{equation}\label{eq:vertex}
- u_*=\min\left\{z,\max\left\{0,
-       \left\lfloor\frac{F(1)-F(0)+2A}{2A}\right\rfloor\right\}\right\},
+For each $2\le q\le11$, evaluate \eqref{eq:seven-score} on the integer ranges
+\begin{equation}\label{eq:finite-splits}
+ \lceil q/2\rceil\le a<q,\qquad 0\le x\le ab,\qquad
+ 0\le u\le ay+bx .
 \end{equation}
-which selects the upper maximizer when the vertex is a half-integer.
+These ranges contain $35{,}630$ triples in total. Comparing the largest
+value for each $q$ with $B_7(q)=\max_{1\le j<q}j^6(q-j)$ gives
+Table~\ref{tab:seven} and equality at $q=6,7,8,9$.
+For example, the witness at $q=11$ starts with $r_1=2$ and $r_2=16$.
+All later left parts are empty, so $r_i=9r_{i-1}+2r_{i-2}$ through
+level six, giving $r_5=12{,}572$, $r_6=115{,}876$, and
+$w_7=9r_6+2r_5=1{,}068{,}028$. The threshold theorem covers every
+$q\ge12$.
+\end{proof}
 
-\subsection{The finite calculation}
-By Wu and Peng's Theorem~1~\cite{wp}, $S_7(q)=B_7(q)$ for every
-$q\ge168$. For $2\le q\le167$, we enumerate all integers
-$\lceil q/2\rceil\le a<q$ and $0\le x\le a(q-a)$, and evaluate
-\eqref{eq:quadratic} at the two vertices given by \eqref{eq:vertex}.
-
-Each witness in Table~\ref{tab:seven} can be checked directly from
-\eqref{eq:partition}. For instance, the last row has $(a,b,x)=(9,2,2)$
-with all higher $\ell_i=0$: starting from $r_1=2$ and $r_2=16$, the
-recurrence $r_i=9r_{i-1}+2r_{i-2}$ for $3\le i\le6$ yields
-$148,1{,}364,12{,}572,115{,}876$, giving
-$w_7=9\cdot115{,}876+2\cdot12{,}572=1{,}068{,}028$.
-
-The complete Python~3 verification script is reproduced below; every
-computation on code sizes and vertices uses exact integer arithmetic.
-
-\noindent\begin{minipage}{\linewidth}\small
-\begin{verbatim}
-def maximum(q):
-    best, pairs = 0, 0
-    for a in range((q + 1) // 2, q):
-        b = q - a
-        for x in range(a*b + 1):
-            pairs += 1
-            y = a*b - x
-            z = a*y + b*x
-            K, d = a*z + x*y, b - a
-            T = max(a*a + x, a*b + y)
-            for P, s in ((a*(T + x), 1), (b*T + a*y + z, -1)):
-                A = a - s*d
-                f0 = P*K + T*x*z
-                f1 = (P + s)*(K + d) + (T*x + a)*(z - 1) + T*y
-                u = min(z, max(0, (f1 - f0 + 2*A) // (2*A)))
-                f = (P + s*u)*(K + d*u) + (T*x + a*u)*(z - u) + T*u*y
-                best = max(best, f)
-    return best, pairs
-
-exceptions, total = {}, 0
-for q in range(2, 168):
-    best, pairs = maximum(q)
-    total += pairs
-    baseline = max(a**6 * (q-a) for a in range(1, q))
-    assert best >= baseline
-    if best > baseline:
-        exceptions[q] = best
-assert total == 16_501_562
-assert exceptions == {2: 5, 3: 99, 4: 829, 5: 4181,
-                      10: 536750, 11: 1068028}
-print(total, exceptions)
-\end{verbatim}
-\end{minipage}
-
-Running this script processes $16{,}501{,}562$ pairs $(a,x)$ across all
-$166$ alphabet sizes and returns the six exceptions
-\[
- (2,5),\ (3,99),\ (4,829),\ (5,4{,}181),\
- (10,536{,}750),\ (11,1{,}068{,}028).
-\]
-Since $11$ is the largest exception, $q_0(7)=12$, completing the proof of
-Theorem~\ref{thm:seven}.
+The values for $2\le q\le6$ agree with those of Stanovnik, Mo\v{s}kon,
+and Mraz~\cite[Table~1]{smm}. At multiples of seven, the split
+$a=6q/7$ also attains Levenshtein's upper bound
+$6^6q^7/7^7$~\cite{levenshtein}.

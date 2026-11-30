@@ -1,21 +1,19 @@
 \section{The exact alphabet threshold}\label{sec:threshold}
-We now fix the word length and vary the alphabet size. Partitioning
-the alphabet into sets $I$ and $J$ produces the non-overlapping code
-$I^{n-1}J$: each proper prefix ends in $I$, and each nonempty suffix
-ends in $J$. Thus
+Fix $n$ and write $\beta(t)=t^{n-1}(1-t)$. The best split satisfies
 \[
- S_n(q)\ge B_n(q):=\max_{1\le a<q}a^{n-1}(q-a).
+ \frac{B_n(q)}{q^n}=\max_{1\le a<q}\beta(a/q).
 \]
-Call $q$ \emph{exceptional} at length $n$ if $S_n(q)>B_n(q)$. Blackburn
-conjectured that every length admits only finitely many exceptional
-alphabets~\cite{blackburn15}. Chee proved this conjecture and asked for the
-least threshold $q_0(n)\ge2$ such that $S_n(q)=B_n(q)$ for all
-$q\ge q_0(n)$~\cite[Section~IV]{chee26}. Wu and Peng established
-$q_0(n)=n^2/2+O(n)$ and exhibited an exception at
+The continuous maximum occurs at $c=1-1/n$. The loss incurred by
+rounding $qc$ gives a bound on the gain available to any other
+construction. Call $q$ \emph{exceptional} at length $n$ if
+$S_n(q)>B_n(q)$. In their work on the threshold conjectured by
+Blackburn~\cite{blackburn15}, Wu and Peng exhibited an exception at
 \[
  Q_n=(n-1)(\lfloor n/2\rfloor-1)-1
 \]
 for every $n\ge12$~\cite[Theorem~1 and Section~2]{wp}.
+We show that this is the largest exception, as well as extending
+the formula to $5\le n<12$.
 
 \begin{theorem}\label{thm:threshold}
 For $2\le n\le4$, every alphabet size $q\ge2$ admits a maximum
@@ -29,13 +27,14 @@ largest exceptional alphabet size is $Q_n$, so
 \]
 \end{theorem}
 
-Note that Theorem~\ref{thm:threshold} identifies the largest exception $Q_n$
-without excluding additional exceptions below it. Sections~\ref{sec:prune}--\ref{sec:neighbor}
-establish the result for sufficiently large $n$, Section~\ref{sec:effective}
-makes the estimates explicit for $n\ge200$, and Section~\ref{sec:bridge}
-handles $5\le n<200$ together with the three shortest lengths.
+At an exceptional alphabet near $Q_n$, an optimal partition must have
+almost the same first split as $I^{n-1}J$. The proof compares two ways to
+improve this split. One can keep the same $a,b$ and repartition words of
+length two, or move a single alphabet symbol from the smaller part to the
+larger one. Comparing these gains determines the last exception.
 
-We work with the nested partition representation of Stanovnik,
+\subsection{Reducing the nested partitions}\label{sec:prune}
+We use the nested partitions of Stanovnik,
 Mo\v{s}kon, and Mraz~\cite[Theorems~3 and~6, Proposition~7]{smm} in the
 form used by Chee~\cite{chee26}. Starting from an alphabet partition
 $W_1=L_1\sqcup R_1$, form $W_i=\bigsqcup_{j=1}^{i-1}L_jR_{i-j}$ for
@@ -45,23 +44,22 @@ attains $S_n(q)$, and any admissible sequence of integer cardinalities is
 realized by selecting arbitrary subsets of the prescribed sizes. Reversing
 all words swaps the left and right sides. We consider only partitions with
 both $L_1$ and $R_1$ nonempty, as an empty first part produces an empty
-code. Write $w_i=|W_i|$, $\ell_i=|L_i|$, and $r_i=|R_i|$. The
-cardinality recurrence, also used for the finite classifications, is
+code. Write $w_i=|W_i|$, $\ell_i=|L_i|$, and $r_i=|R_i|$. Their sizes satisfy
 \begin{equation}\label{eq:partition}
  w_1=q,\qquad w_i=\sum_{j=1}^{i-1}\ell_j r_{i-j}\quad(2\le i\le n),
  \qquad r_i=w_i-\ell_i,\quad 0\le\ell_i\le w_i\quad(i<n).
 \end{equation}
 
-\section{Pruning upper partition levels}\label{sec:prune}
-Write $\ell_i=|L_i|$ and $r_i=|R_i|$, with $a=\ell_1$, $b=r_1$, and
-$q=a+b$, and form the polynomials $L(z)=\sum_{i=1}^{n-1}\ell_i z^i$ and
-$R(z)=\sum_{i=1}^{n-1}r_i z^i$. The partition recurrence translates into
+
+Put $a=\ell_1$, $b=r_1$ and form the polynomials
+$L(z)=\sum_{i=1}^{n-1}\ell_i z^i$ and $R(z)=\sum_{i=1}^{n-1}r_i z^i$.
+The recurrence gives
 \[
  (1-L(z))(1-R(z))
  =1-qz+|W_n|z^n+\sum_{k>n}\coef{k}(LR)z^k.
 \]
 Dividing by $1-L(z)$ and extracting the coefficient of $z^n$ yields
-Chee's formula~\cite[Lemma~II.4]{chee26}:
+Chee's formula~\cite[Lemma~II.4]{chee26}
 \[
  |W_n|=-\coef n \frac{1-qz}{1-L(z)} .
 \]
@@ -84,8 +82,8 @@ $m=0$ and
 \[
  a^{m-1}\binom{m+j}{j}\frac{aj-bm}{m+j}
 \]
-when $m\ge1$. A monomial containing $\ell_i$ multiplies a term of
-remaining degree $m\le n-i$; hence when $i\ge n-\lfloor a/b\rfloor$ and
+when $m\ge1$. Every monomial containing $\ell_i$ multiplies a term of
+remaining degree $m\le n-i$. Thus when $i\ge n-\lfloor a/b\rfloor$ and
 $m\ge0$, its coefficient is nonnegative. Setting $\ell_i=0$ for all such
 $i\ge2$ removes only nonnegative terms from $\coef{n}((1-qz)/(1-L(z)))$,
 while leaving a feasible partition (the lower levels are unchanged and all
@@ -93,27 +91,15 @@ modified levels are moved to the right). Because of the minus sign in
 Chee's formula, $|W_n|$ does not decrease.
 \end{proof}
 
-\section{Localization of the first split}\label{sec:local}
-Throughout this section and the next, all implied constants are absolute,
-uniform over exceptional alphabets $q\ge Q_n$ and maximizing partitions as
-$n\to\infty$. Following Wu and Peng~\cite[Sections~3--4]{wp}, normalize
-the counts by $l_i=|L_i|/q^i$, $p_i=|R_i|/q^i$, $\lambda=l_1$, and
-$1-\lambda=p_1$. Set $M=S_n(q)/q^n$, and define
-\[
- c=1-\frac1n,\qquad \beta(t)=t^{n-1}(1-t),\qquad
- P=c^{n-2},\qquad \Delta=\beta(c)-M .
-\]
 
-\begin{lemma}\label{lem:local}
-Suppose $q\ge Q_n$ is exceptional. For all sufficiently large $n$, a
-maximizing partition can be oriented so that its integer first-part sizes
-$a,b$ satisfy
+\subsection{Localizing the first split}\label{sec:local}
+Normalize the partition sizes as in Wu and Peng~\cite[Sections~3--4]{wp} by setting
+$l_i=\ell_i/q^i$, $p_i=r_i/q^i$, and $\lambda=l_1$. Write
 \[
- q=\frac{n^2}{2}+O(n),\qquad b=\frac{n}{2}+O(1),\qquad
- d=(n-1)b-q\in\mathbb{Z}_{>0}\ \text{with}\ d=O(1).
+ M=S_n(q)/q^n,\qquad P=c^{n-2},\qquad \Delta=\beta(c)-M .
 \]
-\end{lemma}
-\begin{proof}
+The following estimates will also supply the finite-length argument.
+
 Applying Lemma~\ref{lem:delete} in both orientations shows that any
 exceptional partition satisfies
 \begin{equation}\label{eq:moderate}
@@ -121,7 +107,7 @@ exceptional partition satisfies
 \end{equation}
 Let $\rho$ be the unique positive root of $\sum_{i=1}^{n-1}l_i\rho^i=1$
 and set $t=1/\rho$. Evaluating the normalized partition identity at
-$\rho$ gives Chee's root identity~\cite[Lemma~II.5]{chee26}:
+$\rho$ gives Chee's root identity~\cite[Lemma~II.5]{chee26}
 \[
  M=\beta(t)-D,\qquad
  D=\sum_{\substack{i,j<n\\i+j>n}}l_i p_j\rho^{i+j-n}.
@@ -129,134 +115,36 @@ $\rho$ gives Chee's root identity~\cite[Lemma~II.5]{chee26}:
 Since $M>0$, we have $0<t<1$ and $\rho>1$; in particular $0\le D\le\Delta$,
 because $\beta$ attains its maximum at $c$.
 
-Let $s$ be an integer nearest to $qc$, so that $M\ge\beta(s/q)$. Since
-$q\ge Q_n=n^2/2+O(n)$, applying the mean value theorem to $(n-2)\log x$
-shows that $x^{n-2}=P(1+O(1/n))$ throughout the interval between $c$ and
-$s/q$. Integrating $\beta'(x)=nx^{n-2}(c-x)$ therefore yields
-\begin{equation}\label{eq:round}
- 0\le\frac{n^3\Delta}{P}
- \le\frac{n^4}{8q^2}\bigl(1+O(1/n)\bigr)
- \le\frac12+O(1/n).
-\end{equation}
-
-Next we bound the interior contribution
-$F=\sum_{i+j=n,\,i,j\ge2}l_i p_j$, following Wu and Peng~\cite{wp}. For
+To bound the interior contribution $F=\sum_{i+j=n,\,i,j\ge2}l_i p_j$,
+we compare it term by term with the tail $D$. For
 each pair $(i,j)$ in this sum, $l_{i+1}+p_{i+1}\ge(1-\lambda)l_i$ and
 $l_{j+1}+p_{j+1}\ge\lambda p_j$. Select a term of $D$ for each pair as
-follows: if $l_{i+1}\ge(1-\lambda)l_i/2$, take $l_{i+1}p_j$; otherwise, if
-$p_{j+1}\ge\lambda p_j/2$, take $l_ip_{j+1}$; in the remaining case, take
+follows. If $l_{i+1}\ge(1-\lambda)l_i/2$, take $l_{i+1}p_j$. Failing that, if
+$p_{j+1}\ge\lambda p_j/2$, take $l_ip_{j+1}$. In the remaining case take
 $l_{j+1}p_{i+1}$. Even before weighting by $\rho>1$, the selected term is
 at least $\lambda(1-\lambda)l_i p_j/4$. Each term of $D$ of degree $n+1$
 is selected at most twice and each term of degree $n+2$ at most once, so
-$D\ge\lambda(1-\lambda)F/8$. By \eqref{eq:moderate},
-$\lambda(1-\lambda)\ge(1-1/(n-1))/(n-1)$, and \eqref{eq:round} then gives
-$F=O(n^{-2})$.
+$D\ge\lambda(1-\lambda)F/8$.
 
-The endpoint contribution $M-F=\lambda p_{n-1}+(1-\lambda)l_{n-1}$ is a
-weighted average of $p_{n-1}$ and $l_{n-1}$. Reversing the partition if
-necessary, assume $p_{n-1}\ge M-F$, and let $t$ be the root for this
-orientation. Since $P$ is bounded above and away from zero,
-$M-F=Pc/n+O(n^{-2})=(P/n)(1+O(1/n))$. Restricting $D$ to the terms with
-$j=n-1$ gives
+Since $M-F=\lambda p_{n-1}+(1-\lambda)l_{n-1}$, reversing all words
+if necessary gives $p_{n-1}\ge M-F$. Use the root $t$ for this
+orientation. The terms of $D$ with $j=n-1$ then give
 \[
  D\ge p_{n-1}\sum_{i=2}^{n-1}l_i\rho^{i-1}
-   =p_{n-1}(t-\lambda)\ge (M-F)(t-\lambda),
+   =p_{n-1}(t-\lambda)\ge (M-F)(t-\lambda).
 \]
-where $t\ge\lambda$ follows from the root equation. Moreover,
-$\beta(c)-\beta(t)\le\Delta=O(n^{-3})$, which forces $t=c+O(n^{-2})$:
-any $t<c-1/n$ would incur a loss of order $1/n$ over $[c-1/n,c]$, while on
-$[c-1/n,1]$ the factor $x^{n-2}$ is bounded below by an absolute positive
-constant, giving a loss of at least a constant multiple of $n(t-c)^2$.
-The previous display then implies $t-\lambda=O(n^{-2})$ as well.
+Here $t\ge\lambda$ follows from the root equation. These two bounds on $D$
+hold at every length for which the alphabet is exceptional.
 
-Put $u=n^2(c-t)$ and $v=n^2(c-\lambda)$, both uniformly bounded. Between
-$c$ and $t$ we again have $x^{n-2}=P(1+O(1/n))$, so the root identity and
-the bound on $D$ yield
-\begin{align*}
- \frac{n^3\Delta}{P}
- &\ge \frac{u^2}{2}+v-u+O(1/n)\\
- &=v-\frac12+\frac{(u-1)^2}{2}+O(1/n).
-\end{align*}
-The upper bound in \eqref{eq:moderate} gives $c-\lambda>1/(n(n-1))$, i.e.,
-$v>n/(n-1)$. Combining this with \eqref{eq:round} forces $v=1+O(1/n)$ and
-$n^4/(8q^2)\ge1/2-O(1/n)$, so $q\le n^2/2+O(n)$; the matching lower bound
-holds by $q\ge Q_n$. Returning to $a=q\lambda$ and $b=q-a$, we obtain
+\begin{lemma}\label{lem:local}
+If $n\ge200$ and $q\ge Q_n$ is exceptional, there is a maximizing
+partition with first-part sizes $a,b$ satisfying
 \[
- b=\frac qn+\frac{qv}{n^2}=\frac n2+O(1),\qquad
- d=(n-1)b-q=\frac qn(v-1)-\frac{qv}{n^2}=O(1),
+ \frac{n^2}{2}-2n\le q\le\frac{n^2}{2}+5n,\qquad
+ \frac n2-2\le b\le\frac n2+6,\qquad
+ 1\le d:=(n-1)b-q\le6.
 \]
-and $\lambda<(n-2)/(n-1)$ ensures $d>0$.
-\end{proof}
-
-\section{Comparing neighboring alphabet splits}\label{sec:neighbor}
-Assume $q\ge Q_n$ is exceptional and orient a maximizing partition by
-Lemma~\ref{lem:local}, so that $a=(n-2)b-d$ with $d$ positive and bounded
-while $b\to\infty$. Since $a\ge(n-3)b$ for large $n$, Lemma~\ref{lem:delete}
-allows us to assume $L(z)=az+xz^2$ for some $0\le x\le ab$. Let $C(x)$
-denote the resulting code size.
-
-In the expansion from the proof of Lemma~\ref{lem:delete}, every power
-$x^j$ with $j\ge2$ carries a nonnegative signed coefficient, because its
-remaining degree is $m=n-2j\le n-4$ and $aj\ge bm$ whenever $m\ge0$. The
-signed coefficients of $x$ and $x^2$ are $-a^{n-3}d$ and
-$a^{n-5}(n-3)(nb-2d)/2$, respectively. Dropping the higher-order
-nonnegative terms and maximizing the resulting concave quadratic over real
-$x$ gives
-\begin{align}
- C(x)&\le ba^{n-1}+a^{n-3}d x-
-       \tfrac12a^{n-5}(n-3)(nb-2d)x^2,\nonumber\\
- 0\le\frac{S_n(q)-ba^{n-1}}{a^{n-1}}
- &\le\frac{d^2}{2(n-3)(nb-2d)}=O(b^{-3}),                 \label{eq:gain}
-\end{align}
-where the lower bound follows from the feasible choice $x=0$.
-
-Set $h=n-2b$, a bounded integer, and compare $ba^{n-1}$ with the code
-$I^{n-1}J$ of sizes $a+1$ and $b-1$. Substituting $n=2b+h$ and
-$a=2b^2+(h-2)b-d$ into the logarithm of their ratio gives
-\begin{align}
- (n-1)\log(1+1/a)
-  &=\frac1b+\frac1{2b^2}
-       +\frac{d/2-h/4+1/4}{b^3}+O(b^{-4}),\nonumber\\
- \log\frac{(b-1)(a+1)^{n-1}}{ba^{n-1}}
-  &=\frac{6d-3h-1}{12b^3}+O(b^{-4}).                    \label{eq:neighbor}
-\end{align}
-The first line follows from $(n-1)/a=1/b+(1+d/b)/a$ after subtracting
-$(n-1)/(2a^2)$, with the remaining logarithm terms contributing $O(b^{-5})$,
-and the second line adds $\log(1-1/b)$; all remainders are uniform because
-$h$ and $d$ stay bounded.
-
-If $h\le2d-1$, then $6d-3h-1\ge2$, so \eqref{eq:neighbor} and
-$\exp(y)\ge1+y$ imply
-\[
- \frac{(b-1)(a+1)^{n-1}-ba^{n-1}}{a^{n-1}}
- \ge \frac{1}{6b^2}+O(b^{-3}).
-\]
-For large $b$ this exceeds \eqref{eq:gain}, contradicting the maximality
-of $S_n(q)$. Hence $h\ge2d$, which gives $b+d\le\lfloor n/2\rfloor$ and
-therefore
-\[
- q=(n-1)b-d
- \le (n-1)(\lfloor n/2\rfloor-1)-1=Q_n .
-\]
-
-To confirm that $Q_n$ itself is exceptional, we include the lower witness
-of Wu and Peng~\cite{wp}. Set $b=\lfloor n/2\rfloor-1$, $q=Q_n$, and
-$a=q-b=(n-2)b-1$. The function $f(s)=s^{n-1}(q-s)$ peaks at $s_*=qc$,
-where $s_*-a=(b+1)/n\le1/2$. Since $f'(s)=ns^{n-2}(s_*-s)$ makes the
-drop at equal distance from $s_*$ at least as large on the right as on the
-left, and $a+1$ is at least as far from $s_*$ as $a$, the integer maximum
-is $B_n(q)=ba^{n-1}$. Taking $x=1$ and placing all higher levels on the
-right, the right counts $A_j$ (with $A_n$ equal to the code size) satisfy
-$A_1=b$, $A_2=ab-1$, and $A_j=aA_{j-1}+A_{j-2}$ for $3\le j\le n$. The
-scaled sequence $V_j=A_j/a^{j-1}$ satisfies $V_1=b$, $V_2=b-1/a$, and
-$V_j=V_{j-1}+V_{j-2}/a^2$, so every term is at least $b-1/a$ and
-\[
- V_n\ge b-\frac1a+(n-2)\frac{b-1/a}{a^2}
-      =b+\frac1{a^2}-\frac{n-2}{a^3}>b
-\]
-whenever $a>n-2$ (in particular, for all $n\ge200$). Thus $Q_n$ is
-exceptional for both parities of $n$, proving Theorem~\ref{thm:threshold}
-for all sufficiently large $n$.
+\end{lemma}
 
 \input{effective.tex}
 

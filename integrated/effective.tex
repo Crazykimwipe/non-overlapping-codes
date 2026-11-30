@@ -1,15 +1,14 @@
-\section{An explicit range for the threshold formula}\label{sec:effective}
-We now make the estimates of Sections~\ref{sec:local} and~\ref{sec:neighbor}
-explicit for every $n\ge200$. Suppose $q\ge Q_n$ is exceptional, keep the
-notation $u,v,P,\Delta,F$ and orientation from Lemma~\ref{lem:local}, and
-put
+\begin{proof}
+Use the orientation just chosen and measure the two displacements from
+the continuous maximum by setting
 \[
+ u=n^2(c-t),\qquad v=n^2(c-\lambda),\qquad
  R=\frac{n^3\Delta}{P},\qquad w=\frac{n(M-F)}{P}.
 \]
 For both parities of $n$, $q\ge Q_n\ge(1-4/n)n^2/2$. On the interval of
 radius $1/(2q)\le2/n^2$ around $c$, the mean value theorem gives
-$|x^{n-2}-P|/P\le6/n$, since $0<x\le1$ and $P>1/\ee>1/3$. Rounding $qc$
-as in \eqref{eq:round} therefore yields
+$|x^{n-2}-P|/P\le6/n$, since $0<x\le1$ and $P>1/\ee>1/3$. Choose an integer $s$ nearest to $qc$. Since $M\ge\beta(s/q)$,
+integrating $\beta'(x)=nx^{n-2}(c-x)$ between $s/q$ and $c$ gives
 \begin{equation}\label{eq:explicit-round}
  R\le \frac{(1+6/n)n^4}{8q^2}
  \le \frac{1+6/n}{2(1-4/n)^2}
@@ -39,7 +38,7 @@ Iterating once more reduces the relative error to at most $4/n$, giving
  R\ge (1-4/n)\frac{u^2}{2}+(1-6/n)(v-u)
  \ge v-\frac12+\frac12(u-1)^2-\frac6n,
 \]
-since $4(1.1)^2/2+6(0.56)<6$. Because $v>1$, we obtain $R\ge1/2-6/n$ and
+where $4(1.1)^2/2+6(0.56)<6$. Since $v>n/(n-1)>1$ by \eqref{eq:moderate}, we obtain $R\ge1/2-6/n$ and
 $v\le1+14/n$.
 
 Combining this lower bound with the first inequality of
@@ -49,15 +48,56 @@ Combining this lower bound with the first inequality of
  \le\frac{n^2}{2}+\frac{4.5n^2}{n-12}
  \le\frac{n^2}{2}+5n,
 \]
-so $0.49\le q/n^2\le0.525$. From $d=(q/n)(v-1)-qv/n^2$ we deduce
-$d\le0.525\cdot14-0.49<7$, and because $d$ is a positive integer,
-$1\le d\le6$. Similarly, $b=q/n+qv/n^2$ lies between $n/2-2$ and $n/2+6$,
-so $b\ge98$, $-12\le h=n-2b\le4$, and $a=2b^2+(h-2)b-d\ge b^2$. In
-particular $d\le b$, whence $a\ge(n-3)b$ and \eqref{eq:gain} applies.
+so $0.49\le q/n^2\le0.525$. With $b=q(1-\lambda)$ and $d=(n-1)b-q$, the identity
+$d=(q/n)(v-1)-qv/n^2$ gives
+$d\le0.525\cdot14-0.49<7$, whereas \eqref{eq:moderate} gives $d>0$.
+Thus $1\le d\le6$. Finally, $b=q/n+qv/n^2$ lies between $n/2-2$
+and $n/2+6$.
+\end{proof}
 
-To bound the remainder in \eqref{eq:neighbor}, set
-$Y=\log\bigl((b-1)(a+1)^{n-1}/(ba^{n-1})\bigr)$. Using
-$\log(1+x)\ge x-x^2/2$ for $x\ge0$ together with
+\subsection{Comparing neighboring alphabet splits}\label{sec:neighbor}
+Suppose $q\ge Q_n$ is exceptional and $n\ge200$. By
+Lemma~\ref{lem:local} we may take $a=(n-2)b-d$ with $1\le d\le6$ and
+$b\ge98$. Since $a\ge(n-3)b$, Lemma~\ref{lem:delete} reduces the
+maximization at this split to a single integer $x=\ell_2$, with
+$L(z)=az+xz^2$ and $0\le x\le ab$. Denote the resulting size by $C(x)$.
+
+In the expansion from the proof of Lemma~\ref{lem:delete}, every power
+$x^j$ with $j\ge2$ has a nonnegative coefficient in
+$\coef n((1-qz)/(1-L(z)))$. Indeed its remaining degree is
+$m=n-2j\le n-4$, and $a\ge(n-3)b$ gives $aj\ge bm$ for $m\ge0$.
+The coefficients of $x$ and $x^2$ are $-a^{n-3}d$ and
+$a^{n-5}(n-3)(nb-2d)/2$, respectively. Dropping the higher-order
+nonnegative terms and maximizing the resulting concave quadratic over real
+$x$ gives
+\begin{align}
+ C(x)&\le ba^{n-1}+a^{n-3}d x-
+       \tfrac12a^{n-5}(n-3)(nb-2d)x^2,\nonumber\\
+ 0\le\frac{S_n(q)-ba^{n-1}}{a^{n-1}}
+ &\le\frac{d^2}{2(n-3)(nb-2d)}=O(b^{-3}).                 \label{eq:gain}
+\end{align}
+The lower bound follows by taking $x=0$. The upper bound on $C(x)$
+applies to any first split with $a\ge(n-3)b$ and $0<d\le b$.
+
+The split $(a+1,b-1)$ gives another lower bound for $S_n(q)$. Put
+$h=n-2b$ and let $Y=\log\bigl((b-1)(a+1)^{n-1}/(ba^{n-1})\bigr)$.
+Since $n=2b+h$ and $a=2b^2+(h-2)b-d$, Taylor expansion gives
+\begin{align}
+ (n-1)\log(1+1/a)
+  &=\frac1b+\frac1{2b^2}
+       +\frac{d/2-h/4+1/4}{b^3}+O(b^{-4}),\nonumber\\
+ Y
+  &=\frac{6d-3h-1}{12b^3}+O(b^{-4}).                    \label{eq:neighbor}
+\end{align}
+The first line follows from $(n-1)/a=1/b+(1+d/b)/a$ after subtracting
+$(n-1)/(2a^2)$, with the remaining logarithm terms contributing $O(b^{-5})$,
+and the second line adds $\log(1-1/b)$. The bounds on $h$ and $d$ make
+these remainders uniform.
+
+For $h\le2d-1$ the numerator $6d-3h-1$ is at least two. To compare this
+positive gain with \eqref{eq:gain} for every $n\ge200$, use
+$-12\le h\le4$ and $a=2b^2+(h-2)b-d\ge b^2$. The inequality
+$\log(1+x)\ge x-x^2/2$ for $x\ge0$ combined with
 $(n-1)/a=1/b+(1+d/b)/a$ gives
 \[
  (n-1)\log(1+1/a)\ge
@@ -68,9 +108,9 @@ $1/a\ge\bigl(1-(h-2)/(2b)\bigr)/(2b^2)$, while the logarithm series gives
 $\log(1-1/b)\ge-1/b-1/(2b^2)-1/(3b^3)-1/b^4$ for $b\ge2$. Adding these
 estimates yields
 \[
- Y\ge\frac{6d-3h-1}{12b^3}-\frac5{b^4};
+ Y\ge\frac{6d-3h-1}{12b^3}-\frac5{b^4}.
 \]
-indeed, in units of $b^{-4}$, the mixed term subtracts at most
+Indeed, in units of $b^{-4}$, the mixed term subtracts at most
 $(d-1/2)(h-2)/4\le2.75$ (when $h>2$, and is nonnegative otherwise), while
 the inverse-square term and the logarithm remainder each subtract at most
 $1$.
@@ -84,8 +124,27 @@ $b(\exp(Y)-1)\ge1/(12b^2)$. Meanwhile, the denominator factors in
  nb-2d\ge2b^2-12b-12\ge\tfrac32 b^2 ,
 \]
 so \eqref{eq:gain} permits a gain of at most $36/((9/2)b^3)=8/b^3$, which
-is strictly less than $1/(12b^2)$ for $b>96$. Thus $h\ge2d$, and as in
-Section~\ref{sec:neighbor} we conclude that $q\le Q_n$. Finally, for the
-witness at $Q_n$, the choice $b=\lfloor n/2\rfloor-1\ge99$ satisfies
-$a=(n-2)b-1>n-2$, so the strict lower bound of Section~\ref{sec:neighbor}
-holds for every $n\ge200$.
+is strictly less than $1/(12b^2)$ for $b>96$. Thus $h\ge2d$, so
+$b+d\le\lfloor n/2\rfloor$ and
+\[
+ q=(n-1)b-d\le (n-1)(\lfloor n/2\rfloor-1)-1=Q_n .
+\]
+
+The witness of Wu and Peng~\cite{wp} attains a strict improvement at
+$Q_n$. Set $b=\lfloor n/2\rfloor-1$, $q=Q_n$, and
+$a=q-b=(n-2)b-1$. The function $f(s)=s^{n-1}(q-s)$ peaks at $s_*=qc$,
+where $s_*-a=(b+1)/n\le1/2$. Since $f'(s)=ns^{n-2}(s_*-s)$ makes the
+drop at equal distance from $s_*$ at least as large on the right as on the
+left, and $a+1$ is at least as far from $s_*$ as $a$, the integer maximum
+is $B_n(q)=ba^{n-1}$. Taking $x=1$ and placing all higher levels on the
+right, the right counts $A_j$ (with $A_n$ equal to the code size) satisfy
+$A_1=b$, $A_2=ab-1$, and $A_j=aA_{j-1}+A_{j-2}$ for $3\le j\le n$. The
+scaled sequence $V_j=A_j/a^{j-1}$ satisfies $V_1=b$, $V_2=b-1/a$, and
+$V_j=V_{j-1}+V_{j-2}/a^2$, so every term is at least $b-1/a$ and
+\[
+ V_n\ge b-\frac1a+(n-2)\frac{b-1/a}{a^2}
+      =b+\frac1{a^2}-\frac{n-2}{a^3}>b
+\]
+whenever $a>n-2$. For $n\ge200$ we have $b\ge99$, so this condition
+holds. The preceding comparison and the witness together prove
+Theorem~\ref{thm:threshold} throughout this range.

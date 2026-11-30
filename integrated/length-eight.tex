@@ -1,18 +1,16 @@
 \FloatBarrier
-\section{Exceptional alphabets at length eight}\label{sec:length-eight}
-For length eight we retain the same notation for the first
-three splits and also optimize the level-four split.
+\subsection{Length eight}\label{sec:length-eight}
 
 \begin{theorem}\label{thm:eight}
-For every integer $q\ge2$ not listed in Table~\ref{tab:result},
-$S_8(q)=B_8(q)$. In particular, the least alphabet threshold is
-$q_0(8)=21$.
+At length eight the exceptional alphabet sizes are exactly
+$2,3,4,5,6,12,13,20$. Table~\ref{tab:result} gives $S_8(q)$ at these
+eight alphabets and a maximizing partition for each.
 \end{theorem}
 
 \begin{table}[htbp]
 \centering
 \small
-\caption{Exceptional alphabet sizes $q$ for length $8$ (where $S_8(q)>B_8(q)$), with maximizing left-part sizes.}\label{tab:result}
+\caption{Exceptional alphabets at length eight and the left-part sizes of a maximum code.}\label{tab:result}
 \begin{tabular}{rrrr}
 \toprule
 $q$ & $B_8(q)$ & $S_8(q)$ & $(\ell_1,\ldots,\ell_7)$\\
@@ -29,110 +27,41 @@ $20$ & $1{,}231{,}016{,}019$ & $1{,}232{,}802{,}264$ & $(17,3,0,0,0,0,0)$\\
 \end{tabular}
 \end{table}
 
-Stanovnik, Mo\v{s}kon, and Mraz computed the values for
-$2\le q\le6$~\cite[Table~1]{smm}. Chee proved that an alphabet threshold
-exists for every length and asked for its least value and the exceptional
-alphabets~\cite[Section~IV]{chee26}, while Wu and Peng determined all
-maxima for lengths five and six and proved a finite upper bound on
-$q_0(n)$ for all $n$~\cite{wp}.
-
-\subsection{Eliminating the upper partition levels}
-Use the recurrence \eqref{eq:partition} and choose the orientation $a=\ell_1\ge b=r_1>0$.
-Fix $x=\ell_2$
-and set
-\[
- y=ab-x,\quad z=ay+bx,\quad u=\ell_3,\quad v=z-u,\quad
- W=w_4=a(z-u)+bu+xy,\quad h=\ell_4 .
-\]
-The remaining choices at levels three and four satisfy $0\le u\le z$ and
-$0\le h\le W$.
-
-Level seven contributes $ar_7+b\ell_7$, so we may take $\ell_7=0$ and
-$r_7=w_7$. Substituting $w_7$ into \eqref{eq:partition} gives
+\begin{proof}
+Keep the notation of Section~\ref{sec:length-seven} and set $h=\ell_4$,
+so that $r_4=W-h$. The same sequence of substitutions now begins at
+level seven. Placing that level on the right leaves
 \begin{align*}
- w_8={}&(a^2+x)r_6+(ab+y)\ell_6+
-       (ax+u)r_5+(ay+v)\ell_5\\
-      &{}+au\,r_4+av\,\ell_4+\ell_4r_4 .
+ w_8={}&(a^2+x)r_6+(ab+y)\ell_6+(ax+u)r_5+(ay+v)\ell_5\\
+       &{}+au\,r_4+av\,\ell_4+\ell_4r_4 .
 \end{align*}
-The first two terms are maximized at $Tw_6$, where
-$T=\max(a^2+x,ab+y)$. Substituting $w_6$ yields coefficients
-$a(T+x)+u$ and $bT+ay+v$ for $r_5$ and $\ell_5$, respectively; denoting
-their maximum by $H$ and substituting $Hw_5$ leaves the objective
-\begin{equation}\label{eq:size}
- RW+F+h(D-h),
-\end{equation}
-where
+Taking the better side at level six replaces the first two terms by
+$Tw_6$. The resulting coefficients at level five have maximum $H$,
+so its optimal contribution is $Hw_5$. After these substitutions
+the coefficients of $r_4$ and $\ell_4$ are
+$R=aH+Tx+au$ and $L=bH+Ty+av$, in addition to the product
+$\ell_4r_4$. The terms independent of the level-four split sum to
+$F=Tuv+H(xv+yu)$. Consequently, for fixed $a,x,u,h$ the attainable
+maximum is
 \[
- R=aH+Tx+au,\quad L=bH+Ty+av,\quad
- D=W+L-R,\quad F=Tuv+H(xv+yu).
+ R(W-h)+Lh+h(W-h)+F=RW+F+h(D-h),
+ \qquad D=W+L-R .
 \]
-These reductions are attained simultaneously by placing all of level six
-on the side with coefficient $T$ and all of level five on the side with
-coefficient $H$. The term $h(W-h)$ from level four is the sole quadratic
-term in $h$.
+Completing the square shows that the integer
+\[
+ h_*=\min\{W,\max\{0,\lfloor D/2\rfloor\}\}
+\]
+maximizes this expression on $0\le h\le W$, including when the two
+nearest integers give the same value.
 
-\subsection{The finite calculation}
-For fixed $a,b,x$, the two affine expressions defining $H$ split $[0,z]$
-into at most two subintervals. On each subinterval, $R,L,D,W$ are affine
-in $u$ and $F$ is quadratic. Completing the square in \eqref{eq:size}
-gives the maximum over $0\le h\le W$:
-\[
-\begin{array}{c@{\qquad}c@{\qquad}l}
-\text{Range} & \text{Maximizing }h & \text{Value as a function of }u\\ \hline
-D\le0 & 0 & RW+F\\
-D\ge2W & W & LW+F\\
-0\le D\le 2W & \lfloor D/2\rfloor & RW+F+\lfloor D^2/4\rfloor .
-\end{array}
-\]
-Because the defining inequalities are affine, each range is an interval
-in $u$. In the third row, $D$ is an integer affine function of $u$, so
-$D^2\bmod 4$ is constant on each parity class of $u$. Every row
-therefore reduces to maximizing a quadratic $Au^2+Bu+C$ on one or two
-arithmetic progressions $u=s+jr$ ($0\le r\le k$). If $A\ge0$, the maximum
-is attained at an endpoint $r\in\{0,k\}$; if $A<0$, it is attained at
-$s+jr$ with
-\[
- r=\min\left(k,\max\left(0,
- \left\lfloor\frac{B+2As-Aj}{-2Aj}\right\rfloor\right)\right),
-\]
-the nearest feasible index to the real vertex. Together, the two cases
-handle ties, degenerate intervals, and linear polynomials in exact
-integer arithmetic.
+For $2\le q\le20$, the ranges \eqref{eq:finite-splits} contain
+$1{,}949{,}641$ triples. At each triple evaluate $RW+F+h_*(D-h_*)$.
+For each $q$ its largest value exceeds
+$B_8(q)=\max_{1\le j<q}j^7(q-j)$ exactly in the eight rows of
+Table~\ref{tab:result}. Substitution of the listed left-part sizes
+in \eqref{eq:partition} recovers each displayed maximum.
+Theorem~\ref{thm:threshold} gives equality for all $q\ge21$.
+\end{proof}
 
-Chee's skew-partition bound gives $w_8\le B_8(q)$ whenever
-$7a\ge6q$~\cite[Theorem~III.2]{chee26}, and Wu and Peng proved
-$S_8(q)=B_8(q)$ for $q\ge4\cdot8\cdot7=224$~\cite{wp}. Moreover, for
-$q\ge16$, Wu and Peng's Lemma~4 bounds the normalized size of any
-moderate optimal partition ($7a<6q$) by
-\[
- D_*=\frac{7^7}{8^8}-\frac{1}{96\cdot8\cdot7^2},
-\]
-so any alphabet satisfying $B_8(q)>q^8D_*$ cannot be exceptional. All
-comparisons in the following pseudocode are exact:
-\begin{quote}\small\ttfamily
-for q = 2,...,223:\\
-\hspace*{1em}B = max\{a\^{}7*(q-a) for 1 <= a < q\}\\
-\hspace*{1em}if q >= 16 and B > q\^{}8*D\_*: continue\\
-\hspace*{1em}best = B\\
-\hspace*{1em}for ceil(q/2) <= a < 6*q/7:\\
-\hspace*{2em}b = q-a\\
-\hspace*{2em}for x = 0,...,a*b:\\
-\hspace*{3em}form the two intervals for H and the three ranges above\\
-\hspace*{3em}for each nonempty range and required parity:\\
-\hspace*{4em}take the quadratic maximum by the vertex rule\\
-\hspace*{4em}best = max(best, computed maximum)\\
-\hspace*{1em}if best > B: record (q,best)
-\end{quote}
-The filter $B_8(q)\le q^8D_*$ leaves $64$ alphabet sizes, the largest
-being $124$, and the loop inspects $1{,}108{,}462$ pairs $(a,x)$. It
-returns precisely the eight exceptions in Table~\ref{tab:result}, whose
-displayed sizes are confirmed independently by substituting the listed
-witnesses into \eqref{eq:partition}. Since $20$ is the largest exception,
-$q_0(8)=21$, completing the proof of Theorem~\ref{thm:eight}.
-
-\paragraph{Reproducibility.}
-The accompanying script \path{checks/length-eight/verify.py} evaluates the piecewise
-quadratics in exact integer arithmetic, while \path{checks/length-eight/crosscheck.py}
-exhaustively tabulates every $(u,h)$ and all eight upper-level endpoint
-assignments for $q\le5$ and performs dense scans in $u$ for sixteen
-additional lower splits.
+The five values for $2\le q\le6$ were computed previously
+in~\cite[Table~1]{smm}.

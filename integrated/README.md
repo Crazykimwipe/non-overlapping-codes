@@ -27,6 +27,7 @@ python length-seven/verify.py
 From this directory, run the threshold certificates and finite classifications:
 
 ```sh
+python checks/exception_tables.py
 python checks/check_threshold.py
 python checks/verify_bridge.py
 python checks/independent/finite_bridge.py
@@ -37,4 +38,4 @@ python checks/length-eight/verify.py
 python checks/length-eight/crosscheck.py
 ```
 
-The threshold scripts come from the [threshold repository revision used for the integration](https://github.com/Crazykimwipe/non-overlapping-code-thresholds/tree/1909c5579455db400b2cd8293e9349d76452e7fb). The same scripts are present in its archived release.
+The first command enumerates every lower split below the proved thresholds and checks all fourteen table witnesses. The remaining threshold scripts come from the [threshold repository revision used for the integration](https://github.com/Crazykimwipe/non-overlapping-code-thresholds/tree/1909c5579455db400b2cd8293e9349d76452e7fb). The same scripts are present in its archived release.

@@ -22,6 +22,7 @@ jobs:
       - name: Check the threshold certificate and finite classifications
         working-directory: integrated/checks
         run: |
+          python3 exception_tables.py
           python3 check_threshold.py
           python3 verify_bridge.py
           python3 independent/finite_bridge.py
