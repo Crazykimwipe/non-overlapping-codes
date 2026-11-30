@@ -3,8 +3,7 @@ Fix $n$ and write $\beta(t)=t^{n-1}(1-t)$. The best split satisfies
 \[
  \frac{B_n(q)}{q^n}=\max_{1\le a<q}\beta(a/q).
 \]
-The continuous maximum occurs at $c=1-1/n$. The loss incurred by
-rounding $qc$ gives a bound on the gain available to any other
+The continuous maximum occurs at $a=qc$, where $c=1-1/n$. The loss incurred by rounding $qc$ to an integer gives a bound on the gain available to any other
 construction. Call $q$ \emph{exceptional} at length $n$ if
 $S_n(q)>B_n(q)$. In their work on the threshold conjectured by
 Blackburn~\cite{blackburn15}, Wu and Peng exhibited an exception at
@@ -12,8 +11,7 @@ Blackburn~\cite{blackburn15}, Wu and Peng exhibited an exception at
  Q_n=(n-1)(\lfloor n/2\rfloor-1)-1
 \]
 for every $n\ge12$~\cite[Theorem~1 and Section~2]{wp}.
-We show that this is the largest exception, as well as extending
-the formula to $5\le n<12$.
+We prove that $Q_n$ is the largest exceptional alphabet size for every $n\ge5$, extending the formula to $5\le n<12$.
 
 \begin{theorem}\label{thm:threshold}
 For $2\le n\le4$, every alphabet size $q\ge2$ admits a maximum
@@ -94,7 +92,7 @@ Chee's formula, $|W_n|$ does not decrease.
 
 \subsection{Localizing the first split}\label{sec:local}
 Normalize the partition sizes as in Wu and Peng~\cite[Sections~3--4]{wp} by setting
-$l_i=\ell_i/q^i$, $p_i=r_i/q^i$, and $\lambda=l_1$. Write
+$\alpha_i=\ell_i/q^i$, $\gamma_i=r_i/q^i$, and $\lambda=\alpha_1$. Write
 \[
  M=S_n(q)/q^n,\qquad P=c^{n-2},\qquad \Delta=\beta(c)-M .
 \]
@@ -105,33 +103,33 @@ exceptional partition satisfies
 \begin{equation}\label{eq:moderate}
  \frac{1}{n-1}<\lambda<\frac{n-2}{n-1}.
 \end{equation}
-Let $\rho$ be the unique positive root of $\sum_{i=1}^{n-1}l_i\rho^i=1$
+Let $\rho$ be the unique positive root of $\sum_{i=1}^{n-1}\alpha_i\rho^i=1$
 and set $t=1/\rho$. Evaluating the normalized partition identity at
 $\rho$ gives Chee's root identity~\cite[Lemma~II.5]{chee26}
 \[
  M=\beta(t)-D,\qquad
- D=\sum_{\substack{i,j<n\\i+j>n}}l_i p_j\rho^{i+j-n}.
+ D=\sum_{\substack{i,j<n\\i+j>n}}\alpha_i \gamma_j\rho^{i+j-n}.
 \]
 Since $M>0$, we have $0<t<1$ and $\rho>1$; in particular $0\le D\le\Delta$,
 because $\beta$ attains its maximum at $c$.
 
-To bound the interior contribution $F=\sum_{i+j=n,\,i,j\ge2}l_i p_j$,
+To bound the interior contribution $F=\sum_{i+j=n,\,i,j\ge2}\alpha_i \gamma_j$,
 we compare it term by term with the tail $D$. For
-each pair $(i,j)$ in this sum, $l_{i+1}+p_{i+1}\ge(1-\lambda)l_i$ and
-$l_{j+1}+p_{j+1}\ge\lambda p_j$. Select a term of $D$ for each pair as
-follows. If $l_{i+1}\ge(1-\lambda)l_i/2$, take $l_{i+1}p_j$. Failing that, if
-$p_{j+1}\ge\lambda p_j/2$, take $l_ip_{j+1}$. In the remaining case take
-$l_{j+1}p_{i+1}$. Even before weighting by $\rho>1$, the selected term is
-at least $\lambda(1-\lambda)l_i p_j/4$. Each term of $D$ of degree $n+1$
+each pair $(i,j)$ in this sum, $\alpha_{i+1}+\gamma_{i+1}\ge(1-\lambda)\alpha_i$ and
+$\alpha_{j+1}+\gamma_{j+1}\ge\lambda \gamma_j$. Select a term of $D$ for each pair as
+follows. If $\alpha_{i+1}\ge(1-\lambda)\alpha_i/2$, take $\alpha_{i+1}\gamma_j$. Failing that, if
+$\gamma_{j+1}\ge\lambda \gamma_j/2$, take $\alpha_i\gamma_{j+1}$. In the remaining case take
+$\alpha_{j+1}\gamma_{i+1}$. Even before weighting by $\rho>1$, the selected term is
+at least $\lambda(1-\lambda)\alpha_i \gamma_j/4$. Each term of $D$ of degree $n+1$
 is selected at most twice and each term of degree $n+2$ at most once, so
 $D\ge\lambda(1-\lambda)F/8$.
 
-Since $M-F=\lambda p_{n-1}+(1-\lambda)l_{n-1}$, reversing all words
-if necessary gives $p_{n-1}\ge M-F$. Use the root $t$ for this
+Since $M-F=\lambda \gamma_{n-1}+(1-\lambda)\alpha_{n-1}$, reversing all words
+if necessary gives $\gamma_{n-1}\ge M-F$. Use the root $t$ for this
 orientation. The terms of $D$ with $j=n-1$ then give
 \[
- D\ge p_{n-1}\sum_{i=2}^{n-1}l_i\rho^{i-1}
-   =p_{n-1}(t-\lambda)\ge (M-F)(t-\lambda).
+ D\ge \gamma_{n-1}\sum_{i=2}^{n-1}\alpha_i\rho^{i-1}
+   =\gamma_{n-1}(t-\lambda)\ge (M-F)(t-\lambda).
 \]
 Here $t\ge\lambda$ follows from the root equation. These two bounds on $D$
 hold at every length for which the alphabet is exceptional.

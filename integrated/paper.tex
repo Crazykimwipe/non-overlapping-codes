@@ -68,7 +68,7 @@ $b=|J|$ nearest to $q/n$. Then $nb/q\to1$, so
 \]
 Thus a split already attains the leading term of the upper bound in
 this range. We determine how large $q$ must be for a split to attain
-the \emph{exact} maximum at every larger alphabet. Chee proved the
+the \emph{exact} maximum for every larger alphabet size. Chee proved the
 existence of this least threshold $q_0(n)$~\cite{chee26}, and Wu and
 Peng showed that it is $n^2/2+O(n)$~\cite{wp}.
 Theorem~\ref{thm:threshold} gives its exact value.
@@ -83,10 +83,7 @@ by $q$, so the best choice oscillates with the logarithmic phase of
 $n$~\cite[Theorem~4.4]{levy}. We use a set of markers of a common length
 and tune their \emph{number} to give total probability
 $1/n+O_q(n^{-2})$. This gives the sharp constant at every sufficiently
-large length.\footnote{Earlier versions of the marker construction
-and the alphabet-threshold results, respectively, are archived at
-\href{https://doi.org/10.5281/zenodo.24690063}{doi:10.5281/zenodo.24690063}
-and \href{https://doi.org/10.5281/zenodo.24690071}{doi:10.5281/zenodo.24690071}.}
+large length.
 
 \begin{theorem}\label{thm:limit}
 For every fixed $q\ge2$ and every $n\ge q^4$, there is an explicit length-$n$ non-overlapping code $\C_n$ satisfying
@@ -115,15 +112,18 @@ lengths singled out by Blackburn, Nasr Esfahani, Kreher, and
 Stinson~\cite[Section~VII]{offpower}. Section~\ref{sec:threshold}
 determines $q_0(n)$ by locating the first split of an exceptional
 maximizer. Section~\ref{sec:classifications} uses this threshold to
-classify the exceptional alphabets at lengths seven and eight.
+classify the exceptional alphabets at lengths seven and eight.\footnote{Earlier versions of the marker construction
+and the alphabet-threshold results, respectively, are archived at
+\href{https://doi.org/10.5281/zenodo.24690063}{doi:10.5281/zenodo.24690063}
+and \href{https://doi.org/10.5281/zenodo.24690071}{doi:10.5281/zenodo.24690071}.}
 
 \section{Markers of prescribed density}\label{sec:markers}
 Identify $\A$ with $\{0,1,\ldots,q-1\}$. Suppose $\Hh\subseteq\A^m$
 is itself non-overlapping and put $L=n-m\ge m$. Use $\Hh$ to form
 codewords $hw$, where $h\in\Hh$ and $w\in\A^L$ satisfies two conditions:
 it contains no word of $\Hh$, and none of its suffixes is a nonempty
-proper prefix of a marker. These conditions ensure that $hw$ is
-non-overlapping with every word in the code. Indeed, an overlap of
+proper prefix of a marker. These conditions ensure that $hw$ does not
+overlap any word in the code. Indeed, an overlap of
 length less than $m$ would give a forbidden suffix of $w$. A longer
 overlap would begin with a second marker. This marker cannot cross
 the join between $h$ and $w$, since two markers cannot overlap, and
@@ -136,8 +136,8 @@ For $n\ge q^4$, set
  t=\left\lfloor\frac{q^m}{n}\right\rfloor,\qquad p=\frac{t}{q^m}.
 \]
 Take as markers the words $0^k1u1$ in which $u$ runs through the
-first $t$ words of $\A^{k-1}$ in lexicographic order. Indeed,
-$q^{k+2}\le n<q^{k+3}$ and $k\ge2$ give $1\le t\le q^{k-1}$
+first $t$ words of $\A^{k-1}$ in lexicographic order. Since
+$q^{k+2}\le n<q^{k+3}$ and $k\ge2$, we have $1\le t\le q^{k-1}$
 and $n\ge2^{k+2}\ge2m$. A proper prefix of length at most $k$
 consists of zeros, whereas every marker ends in $1$. A longer proper
 prefix begins with $0^k$, which occurs only at the start of a marker:
@@ -186,7 +186,7 @@ $A_{L-1}$ of the $A_L$ avoiding tails end in $0$. Discarding these
 tails rules out every forbidden suffix of length at most $k$.
 A longer forbidden suffix starts with $0^k$ in one of the last $k$
 possible positions corresponding to lengths $k+1,\ldots,2k$.
-By the union bound its probability is at most $kq^{-k}$. Since
+By the union bound, the fraction of length-$L$ words with such a suffix is at most $kq^{-k}$. Since
 $q^{-k}<q^3/n$, this leaves
 \[
  \frac{|\C_n|}{tq^L}
@@ -242,7 +242,7 @@ No two pool words can overlap: a nonempty prefix of length at most $k$ ends in $
 Form $\C_{n,q}$ by the construction at the start of
 Section~\ref{sec:markers}, retaining only tails whose final letter
 lies in $J$. As $m\le3\log_2 n$ and $n\ge4096$, there is room for
-a full marker in the tail. The extra restriction preserves non-overlap
+a full marker in the tail. The extra restriction preserves the non-overlapping property
 and eliminates all terminal marker prefixes of length at most $k$. For $s\in\{L,L-1\}$ we have $N=n-O(m)$, so Lemma~\ref{lem:avoid} yields $P_s=\ee^{-1}+O(m/n)$ with an absolute implied constant. Appending a letter of $I$ cannot complete a marker (since markers end in $J$), so exactly $aA_{L-1}$ avoiding tails end in~$I$. Among avoiding tails ending in~$J$, any forbidden marker prefix has length greater than $k$ and thus begins with a guard at one of fewer than $m$ terminal positions, contributing probability at most $mg$. Hence
 \[
  \frac{|\C_{n,q}|}{tq^L}
@@ -292,7 +292,7 @@ For $q=2$, each term in the phase formula of Levy and Yaakobi~\cite[Theorem~4.4]
  \lim_{j\to\infty}\frac{|\C_{n_j}|}{G_{n_j}}
    =\sqrt2\,\exp\!\left(\frac{1}{\sqrt2}-1\right)=1.055147\ldots .
 \]
-Thus the gain along this sequence tends to $5.51\%$ to two decimal places.
+The asymptotic gain along this sequence is approximately $5.51\%$.
 Table~\ref{tab:counts} compares the normalized sizes at five of these lengths. For the classical column, the number $U_k(s)$ of length-$s$ binary strings avoiding $0^k$ satisfies $U_k(s)=2^s$ for $0\le s<k$ and $U_k(s)=\sum_{i=1}^{k}U_k(s-i)$ for $s\ge k$ (splitting at the first~$1$), so $G_n=\max_{1\le k\le n-2} U_k(n-k-2)$. Every entry was computed in exact integer arithmetic before rounding.
 
 \begin{table}[htbp]\centering
@@ -329,15 +329,10 @@ The verification programs compute the marker counts, check the finite
 threshold certificates by exact arithmetic, and reproduce the exceptional
 maxima. The source and instructions are available at
 \url{https://github.com/Crazykimwipe/non-overlapping-codes}. A Lean~4 formalization proves that the two marker conditions
-in Section~\ref{sec:markers} imply non-overlap.
+in Section~\ref{sec:markers} imply the non-overlapping property.
 
 \section*{Acknowledgments}
-I initiated this project and take responsibility for the results
-reported here. I used OpenAI Codex to develop the mathematical
-arguments and verification programs and to draft and revise the
-manuscript. Claude Sonnet~5.5 reviewed an earlier draft of the marker
-construction, and Gemini assisted with editorial review and
-copyediting.
+OpenAI Codex assisted with exploring proof ideas, implementing verification scripts, and drafting the manuscript. Claude Sonnet reviewed an earlier draft of the marker construction, and Gemini assisted with copyediting. I take full responsibility for the proofs, computations, and text.
 
 \begin{thebibliography}{99}\small\raggedright
 \bibitem{blackburn15} S.~R. Blackburn, Non-overlapping codes,
