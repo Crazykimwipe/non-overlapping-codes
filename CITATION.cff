@@ -4,5 +4,6 @@ title: "Non-overlapping codes attaining the sharp constant at every sufficiently
 authors:
   - name: Crazykimwipe
 version: 1.0.0
+doi: 10.5281/zenodo.24688725
 date-released: 2026-12-01
 repository-code: "https://github.com/Crazykimwipe/non-overlapping-codes"
