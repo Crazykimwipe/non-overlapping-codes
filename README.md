@@ -2,6 +2,10 @@
 
 [Paper (PDF)](paper.pdf) · [Review with Gemini](REVIEW.md) · [Version DOI](https://doi.org/10.5281/zenodo.24690063) · [日本語](README.ja.md) · [Prior results and the published question](related-work.md)
 
+[Combined manuscript (PDF)](integrated/paper.pdf) · [LaTeX and verification instructions](integrated/README.md)
+
+The cs.IT submission candidate combines the all-length construction, the exact alphabet threshold, and the complete classifications at lengths seven and eight.
+
 ## Companion papers
 
 The main paper gives an all-length construction as word length grows. The threshold paper fixes word length and varies the alphabet size. The second-order paper returns to growing word length and refines the construction's asymptotic density.

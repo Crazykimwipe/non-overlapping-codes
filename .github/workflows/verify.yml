@@ -10,10 +10,26 @@ jobs:
       - name: Check exact counts and the length-seven classification
         run: |
           python3 verify.py
+          python3 audit_main.py
           python3 markers.py 2 1448 --compare
           python3 uniform.py --self-test
           python3 uniform.py 256 4096
           python3 length-seven/verify.py
+  thresholds:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Check the threshold certificate and finite classifications
+        working-directory: integrated/checks
+        run: |
+          python3 check_threshold.py
+          python3 verify_bridge.py
+          python3 independent/finite_bridge.py
+          python3 independent/residue_check.py
+          python3 length-seven/verify.py
+          python3 length-seven/exhaustive.py
+          python3 length-eight/verify.py
+          python3 length-eight/crosscheck.py
   lean:
     runs-on: ubuntu-24.04
     steps:

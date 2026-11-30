@@ -1,0 +1,91 @@
+\section{An explicit range for the threshold formula}\label{sec:effective}
+We now make the estimates of Sections~\ref{sec:local} and~\ref{sec:neighbor}
+explicit for every $n\ge200$. Suppose $q\ge Q_n$ is exceptional, keep the
+notation $u,v,P,\Delta,F$ and orientation from Lemma~\ref{lem:local}, and
+put
+\[
+ R=\frac{n^3\Delta}{P},\qquad w=\frac{n(M-F)}{P}.
+\]
+For both parities of $n$, $q\ge Q_n\ge(1-4/n)n^2/2$. On the interval of
+radius $1/(2q)\le2/n^2$ around $c$, the mean value theorem gives
+$|x^{n-2}-P|/P\le6/n$, since $0<x\le1$ and $P>1/\ee>1/3$. Rounding $qc$
+as in \eqref{eq:round} therefore yields
+\begin{equation}\label{eq:explicit-round}
+ R\le \frac{(1+6/n)n^4}{8q^2}
+ \le \frac{1+6/n}{2(1-4/n)^2}
+ \le \frac12+\frac8n\le0.54 ,
+\end{equation}
+where the penultimate inequality follows upon clearing denominators, since
+$2/n-112/n^2+256/n^3>0$ for $n\ge200$.
+
+By \eqref{eq:moderate},
+$1/(\lambda(1-\lambda))\le(n-1)^2/(n-2)=n+1/(n-2)$, so the interior bound
+$D\ge\lambda(1-\lambda)F/8$ gives $F\le8(n+1/(n-2))\Delta$. Hence
+\[
+ w\ge 1-\frac1n-
+      \frac{R}{n^2}\left(1+8n+\frac8{n-2}\right)\ge1-\frac6n .
+\]
+In particular, $w\ge0.97$, and the root bound $D\ge(M-F)(t-\lambda)$
+implies $0\le v-u\le R/w<0.56$.
+
+For $c-1/n\le x\le1$ we have $x^{n-2}\ge(1-2/n)^{n-2}>1/9$. If
+$t<c-1/n$, integrating $|\beta'|$ over $[c-1/n,c]$ produces a loss of at
+least $1/(18n)$, which exceeds $\Delta=PR/n^3$. Integrating between $c$
+and $t$ thus yields $|u|^2\le18PR<16$. On this narrower interval, the
+relative error in replacing $x^{n-2}$ by $P$ is at most $12/n$, so
+$R\ge(1-12/n)u^2/2$ and hence $|u|\le\sqrt{1.08/(1-12/200)}<1.1$.
+Iterating once more reduces the relative error to at most $4/n$, giving
+\[
+ R\ge (1-4/n)\frac{u^2}{2}+(1-6/n)(v-u)
+ \ge v-\frac12+\frac12(u-1)^2-\frac6n,
+\]
+since $4(1.1)^2/2+6(0.56)<6$. Because $v>1$, we obtain $R\ge1/2-6/n$ and
+$v\le1+14/n$.
+
+Combining this lower bound with the first inequality of
+\eqref{eq:explicit-round} and using $\sqrt{1+y}\le1+y/2$ yields
+\[
+ q\le \frac{n^2}{2}\sqrt{\frac{1+6/n}{1-12/n}}
+ \le\frac{n^2}{2}+\frac{4.5n^2}{n-12}
+ \le\frac{n^2}{2}+5n,
+\]
+so $0.49\le q/n^2\le0.525$. From $d=(q/n)(v-1)-qv/n^2$ we deduce
+$d\le0.525\cdot14-0.49<7$, and because $d$ is a positive integer,
+$1\le d\le6$. Similarly, $b=q/n+qv/n^2$ lies between $n/2-2$ and $n/2+6$,
+so $b\ge98$, $-12\le h=n-2b\le4$, and $a=2b^2+(h-2)b-d\ge b^2$. In
+particular $d\le b$, whence $a\ge(n-3)b$ and \eqref{eq:gain} applies.
+
+To bound the remainder in \eqref{eq:neighbor}, set
+$Y=\log\bigl((b-1)(a+1)^{n-1}/(ba^{n-1})\bigr)$. Using
+$\log(1+x)\ge x-x^2/2$ for $x\ge0$ together with
+$(n-1)/a=1/b+(1+d/b)/a$ gives
+\[
+ (n-1)\log(1+1/a)\ge
+ \frac1b+\frac{1+(d-1/2)/b}{a}-\frac{1+d/b}{2a^2}.
+\]
+Applying $(1+z)^{-1}\ge1-z$ to $z=(h-2)/(2b)-d/(2b^2)$ gives
+$1/a\ge\bigl(1-(h-2)/(2b)\bigr)/(2b^2)$, while the logarithm series gives
+$\log(1-1/b)\ge-1/b-1/(2b^2)-1/(3b^3)-1/b^4$ for $b\ge2$. Adding these
+estimates yields
+\[
+ Y\ge\frac{6d-3h-1}{12b^3}-\frac5{b^4};
+\]
+indeed, in units of $b^{-4}$, the mixed term subtracts at most
+$(d-1/2)(h-2)/4\le2.75$ (when $h>2$, and is nonnegative otherwise), while
+the inverse-square term and the logarithm remainder each subtract at most
+$1$.
+
+If $h\le2d-1$, then $b\ge98$ gives $Y\ge1/(6b^3)-5/b^4\ge1/(12b^3)$, so
+the normalized gain of the neighboring split is
+$b(\exp(Y)-1)\ge1/(12b^2)$. Meanwhile, the denominator factors in
+\eqref{eq:gain} satisfy
+\[
+ n-3\ge2b-15\ge\tfrac32 b,\qquad
+ nb-2d\ge2b^2-12b-12\ge\tfrac32 b^2 ,
+\]
+so \eqref{eq:gain} permits a gain of at most $36/((9/2)b^3)=8/b^3$, which
+is strictly less than $1/(12b^2)$ for $b>96$. Thus $h\ge2d$, and as in
+Section~\ref{sec:neighbor} we conclude that $q\le Q_n$. Finally, for the
+witness at $Q_n$, the choice $b=\lfloor n/2\rfloor-1\ge99$ satisfies
+$a=(n-2)b-1>n-2$, so the strict lower bound of Section~\ref{sec:neighbor}
+holds for every $n\ge200$.

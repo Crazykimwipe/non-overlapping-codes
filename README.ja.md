@@ -2,6 +2,10 @@
 
 [論文PDF](paper.pdf) · [Geminiで推敲](REVIEW.md) · [この版の DOI](https://doi.org/10.5281/zenodo.24690063) · [English](README.md) · [先行研究と原文](related-work.md)
 
+[統合稿 PDF](integrated/paper.pdf) · [TeX と検証手順](integrated/README.md)
+
+全語長での漸近構成、最小アルファベット閾値、長さ7・8の全例外分類を、cs.IT の投稿候補1本にまとめました。
+
 ## 関連論文
 
 主論文は語長を伸ばしたときの最適な先頭定数を達成する構成を与えます。閾値論文は語長を固定して文字数を変え、二次項論文は再び語長を伸ばしたときの構成の密度を詳しく評価します。
