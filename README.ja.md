@@ -1,6 +1,6 @@
 # 非重複符号は、どの長さでどれだけ作れるか
 
-[改稿した論文 PDF](paper.pdf) · [Zenodo の各版](https://doi.org/10.5281/zenodo.24688724) · [English](README.md) · [先行研究と原文](related-work.md)
+[論文PDF](paper.pdf) · [Geminiで推敲](REVIEW.md) · [Zenodo の各版](https://doi.org/10.5281/zenodo.24688724) · [English](README.md) · [先行研究と原文](related-work.md)
 
 0 と 1 の列でメッセージを送り続けるとき、途中から読み始めてもメッセージの境界を識別したい。そこで「ある符号語の先頭の何文字かが、どの符号語の末尾とも一致しない」という条件を課します。比べるのは 1 文字以上、符号語の長さ未満の部分で、同じ符号語どうしも対象です。この条件で、長さ $n$ の異なるメッセージをいくつ使えるでしょうか。
 

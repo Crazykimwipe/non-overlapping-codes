@@ -1,6 +1,6 @@
 # Non-overlapping codes at every block length
 
-[Revised paper (PDF)](paper.pdf) · [Zenodo editions](https://doi.org/10.5281/zenodo.24688724) · [日本語](README.ja.md) · [Prior results and the published question](related-work.md)
+[Paper (PDF)](paper.pdf) · [Review with Gemini](REVIEW.md) · [Zenodo editions](https://doi.org/10.5281/zenodo.24688724) · [日本語](README.ja.md) · [Prior results and the published question](related-work.md)
 
 How many different messages can you encode if the beginning of one codeword must never match the end of another, even when the two words are identical? For a fixed alphabet of size $q\ge2$, let $S_n(q)$ denote the largest possible number of length-$n$ words with this property. We give an explicit code at every sufficiently large length and prove
 
