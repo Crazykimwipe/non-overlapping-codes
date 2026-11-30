@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.olean
+paper.aux
+paper.log
+paper.out

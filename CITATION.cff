@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Please cite the archived version when using this result or its verification."
+title: "Non-overlapping codes attaining the sharp constant at every sufficiently large length"
+authors:
+  - name: Crazykimwipe
+version: 1.0.0
+date-released: 2026-12-01
+repository-code: "https://github.com/Crazykimwipe/non-overlapping-codes"

@@ -1,0 +1,11 @@
+{
+  "title": "Non-overlapping codes attaining the sharp constant at every sufficiently large length",
+  "description": "Research preprint, exact counting programs, and a Lean proof of the marker criterion. Tunable families of non-overlapping markers attain the sharp leading constant at every sufficiently large length, with a quantitative construction uniform in the alphabet size. The binary construction improves on the optimized classical family by a limiting factor of 1.055147 on an off-power-of-two sequence. A separate finite proof determines the maximum size at length seven for every alphabet.",
+  "creators": [{"name": "Crazykimwipe"}],
+  "version": "1.0.0",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "access_right": "open",
+  "license": "other-closed",
+  "keywords": ["non-overlapping codes", "cross-bifix-free codes", "coding theory", "frame synchronization", "extremal combinatorics"]
+}
