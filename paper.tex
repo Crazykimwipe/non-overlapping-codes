@@ -34,13 +34,15 @@ $\lim_{n\to\infty} nS_n(q)/q^n=(q-1)/(q\ee)$, where $S_n(q)$ is the maximum size
 A second construction achieves the same leading term with error $O((\log n)/n)$ and an absolute implied constant, uniformly in $q\ge2$ even when $q$ grows with $n$.
 In both constructions, every codeword begins with one of a set of short non-overlapping markers chosen so that the total marker probability in a random window is close to $1/n$.
 In the binary case, this settles a question of Blackburn, Nasr Esfahani, Kreher, and Stinson on lengths bounded away from powers of two: along $n_j=\lfloor\sqrt2\,2^j\rfloor$, the limiting gain over the optimized Gilbert--Levenshtein code is $5.51\%$.
-We also give a linear-time exact recurrence for the size of the fixed-alphabet code.
+We also give an exact recurrence using $O(n)$ integer operations for the size of the fixed-alphabet code.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
 A code $\C\subseteq\A^n$ over an alphabet $\A$ of size $q\ge2$ is \emph{non-overlapping} if no nonempty proper prefix of a codeword is also a suffix of a codeword (possibly the same word). Such codes allow a receiver to recover frame boundaries from an arbitrary starting position in a stream. Let $S_n(q)$ denote the maximum size of a length-$n$ non-overlapping code over $\A$.
 
-The classical Gilbert--Levenshtein construction marks the start of each binary codeword with a run of zeros. Increasing the run length by one halves the marker density, so the normalized size $n|\C|/2^n$ oscillates indefinitely with $n$; Levy and Yaakobi~\cite[Theorem~4.4]{levy} determined this phase dependence explicitly. Because the Gilbert--Levenshtein family reaches the sharp constant only along a subsequence of lengths, Blackburn, Nasr Esfahani, Kreher, and Stinson asked whether it can be beaten at lengths bounded away from powers of two~\cite[Section~VII]{offpower}, and Blackburn recently proved a matching upper bound~\cite[Theorem~1]{blackburn26}.
+The classical Gilbert--Levenshtein construction marks the start of each binary codeword with a run of zeros. Increasing the run length by one halves the marker density, and the normalized size $n|\C|/2^n$ depends on the logarithmic phase of $n$, as quantified by Levy and Yaakobi~\cite[Theorem~4.4]{levy}. Blackburn, Nasr Esfahani, Kreher, and Stinson asked whether this construction can be improved at lengths bounded away from powers of two~\cite[Section~VII]{offpower}. For fixed $q$ and growing $n$, Blackburn~\cite[Theorem~1]{blackburn26} proved the upper bound $nS_n(q)/q^n\le(q-1)/(q\ee)+O_q(n^{-1/4})$. The classical construction attains the leading constant along a subsequence. The following construction attains it at every sufficiently large length.
+
+Chee~\cite[Theorem~I.1]{chee26} proved that for each fixed $n$, the best code of the form $I^{n-1}J$, where $I$ and $J$ partition the alphabet, is optimal for all sufficiently large $q$. This gives exact optimality in the large-alphabet regime. Our estimates concern growing $n$, with a fixed alphabet in Theorem~\ref{thm:limit} and an absolute error bound over all alphabets in Theorem~\ref{thm:uniform}.
 
 \begin{theorem}\label{thm:limit}
 For every fixed $q\ge2$ and every $n\ge q^4$, there is an explicit length-$n$ non-overlapping code $\C_n$ satisfying
@@ -51,7 +53,7 @@ For every fixed $q\ge2$ and every $n\ge q^4$, there is an explicit length-$n$ no
 Consequently, $\displaystyle\lim_{n\to\infty}\frac{nS_n(q)}{q^n}=\frac{q-1}{q\ee}$.
 \end{theorem}
 
-Chee, Kiah, Purkayastha, and Wang stated the lower bound as a limit inferior for both $S_n(q)$~\cite[Theorem~1.1]{chee13} and their zero-run family~\cite[Theorem~4.2]{chee13}, taking $n=\lceil c\alpha_k^k\rceil$ as the run length $k$ grows~\cite[p.~4672]{chee13}. That choice produces only a subsequence of lengths, and by the phase formula of Levy and Yaakobi the zero-run family has distinct $\liminf$ and $\limsup$. To obtain the sharp constant at every length, we fix the marker length and vary the \emph{number} of markers instead. Sets of synchronizing words were used earlier by Levenshtein~\cite[Section~4]{lev} and Blackburn~\cite[Construction~2]{blackburn15}; choosing the size of the marker set lets us tune its total density to within $O_q(1/n)$ of $1/n$ for all $n$.
+Levenshtein~\cite[Theorem~9]{lev} established an all-length asymptotic lower bound with constant $q^{-q/(q-1)}\ln q$ and obtained the sharp constant along a subsequence. Chee, Kiah, Purkayastha, and Wang already stated the lower bound as a limit inferior for both $S_n(q)$~\cite[Theorem~1.1]{chee13} and their zero-run family~\cite[Theorem~4.2]{chee13}. The proof chooses $n=\lceil c\alpha_k^k\rceil$ as the run length $k$ grows~\cite[p.~4672]{chee13}, which gives a subsequence bound. Levy and Yaakobi's phase formula gives distinct $\liminf$ and $\limsup$ for the optimized zero-run family. Here we choose a common marker length at each $n$ and vary the number of markers. Sets of synchronizing words appeared earlier in Levenshtein~\cite[Section~4]{lev} and Blackburn~\cite[Construction~2]{blackburn15}. The cardinality choice here makes the marker probability $1/n+O_q(n^{-2})$ at every sufficiently large $n$ and yields the quantitative all-length lower bound.
 
 Sections~\ref{sec:markers} and~\ref{sec:avoid} give the fixed-alphabet construction and prove Theorem~\ref{thm:limit}. Section~\ref{sec:uniform} modifies the markers so that the error bound holds uniformly over all $q\ge2$. Section~\ref{sec:binary} computes the binary gain along the off-power sequence of~\cite{offpower}, and Section~\ref{sec:exact} gives an exact recurrence for $|\C_n|$.
 
@@ -238,5 +240,7 @@ overlaps, \emph{IEEE Trans. Inform. Theory} 70 (2024), 2479--2490.
 \href{https://doi.org/10.1109/TIT.2023.3304712}{doi:10.1109/TIT.2023.3304712}.
 \bibitem{blackburn26} S.~R. Blackburn, A tight upper bound on non-overlapping
 codes, \href{https://arxiv.org/abs/2611.21913v2}{arXiv:2611.21913v2} (2026).
+\bibitem{chee26} Y.~M. Chee, A proof of Blackburn's conjecture on
+non-overlapping codes, \href{https://arxiv.org/abs/2611.28776v2}{arXiv:2611.28776v2} (2026).
 \end{thebibliography}
 \end{document}
