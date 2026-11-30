@@ -1,6 +1,6 @@
 # Non-overlapping codes at every block length
 
-[Paper (PDF)](paper.pdf) · [DOI 10.5281/zenodo.24688725](https://doi.org/10.5281/zenodo.24688725) · [日本語](README.ja.md) · [Prior results and the published question](related-work.md)
+[Revised paper (PDF)](paper.pdf) · [Zenodo editions](https://doi.org/10.5281/zenodo.24688724) · [日本語](README.ja.md) · [Prior results and the published question](related-work.md)
 
 How many different messages can you encode if the beginning of one codeword must never match the end of another, even when the two words are identical? For a fixed alphabet of size $q\ge2$, let $S_n(q)$ denote the largest possible number of length-$n$ words with this property. We give an explicit code at every sufficiently large length and prove
 
@@ -12,11 +12,8 @@ For binary words the constant is $1/(2e)$. The construction answers the question
 
 The code starts each word with one of a set of short markers. Markers cannot overlap. By choosing how many markers to admit, we can make the probability of a marker at a random position close to $1/n$ at every length. We keep words with an initial marker, exclude all later markers, and forbid endings that could match the beginning of the next codeword. Inclusion–exclusion and a count of the forbidden endings give the factor $(q-1)/(qe)$.
 
-The paper proves three quantitative results.
-
 - For fixed $q$, the explicit code attains the constant with error $O_q((\log n)/n)$ in the normalized count. At $n=1{,}448$ the binary count gives $0.18334637$, compared with $0.17540060$ for the optimized classical code.
 - A second construction works simultaneously for all $q\ge2$, including alphabets that grow with $n$. Its normalized count differs from $(q-1)/(qe)$ by $O((\log n)/n)$ with an absolute constant. The proof guarantees a sufficiently large marker pool for every $n\ge4096$.
-- At length seven, the exact maximum equals $\max_{1\le a<q}a^6(q-a)$ for every $q$ except $2,3,4,5,10,11$. The last exception is $11$, so the least alphabet threshold is **12**. [Full finite proof, exceptions and witnesses](length-seven/proof.md)
 
 Chee, Kiah, Purkayastha and Wang stated the all-length lower bound for the optimum in 2013. Their proof for a particular code family selects a subsequence. Levy and Yaakobi subsequently calculated how the classical family's leading factor varies with the length. This work supplies an all-length construction, error bounds, and a proof of the strict improvement on the sequence above. This release is a research preprint. [Earlier theorem and proof](https://arxiv.org/html/1209.0236v2#S4.SS2) · [Source history](related-work.md)
 
@@ -41,4 +38,6 @@ cd formal
 lean -DwarningAsError=true MarkerNonOverlap.lean
 ```
 
-Crazykimwipe initiated the project and publishes this repository. OpenAI Codex developed the constructions, mathematical arguments, software and manuscript. The paper identifies each external theorem used.
+The length-seven result outlined in the [first edition](https://doi.org/10.5281/zenodo.24688725) now has a standalone proof with its full finite computation printed in the note. A further paper derives a positive logarithmic correction and studies the lengths at which the classical code can be optimal. [Alphabet thresholds and finite notes](https://github.com/Crazykimwipe/non-overlapping-code-thresholds) · [Second-order bounds](https://github.com/Crazykimwipe/non-overlapping-codes-second-order)
+
+Naoki Yoshida, an independent researcher, initiated the project and publishes it under the GitHub handle Crazykimwipe. OpenAI Codex developed the constructions, mathematical arguments, software and manuscript. The acknowledgments describe its role.

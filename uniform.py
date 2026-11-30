@@ -24,7 +24,7 @@ class Parameters:
 
 
 def choose_parameters(q, n):
-    """Choose the uniform parameters using integer powers and comparisons."""
+    """Choose parameters exactly. The theorem guarantees pool capacity for n >= 4096."""
     if q < 2 or n < 128:
         raise ValueError("the uniform parameters require q >= 2 and n >= 128")
 
@@ -175,7 +175,8 @@ def self_test():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("q", nargs="?", type=int, help="alphabet size, at least 2")
-    parser.add_argument("n", nargs="?", type=int, help="word length, at least 128")
+    parser.add_argument("n", nargs="?", type=int,
+                        help="word length (n >= 4096 is guaranteed; smaller n >= 128 are checked)")
     parser.add_argument("--exact", action="store_true", help="print the full integer code size")
     parser.add_argument("--self-test", action="store_true", help="check the counts by enumeration")
     args = parser.parse_args()
