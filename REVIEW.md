@@ -1,11 +1,11 @@
 # Geminiで論文を推敲する
 
-[PDF](paper.pdf) · [LaTeX原稿](paper.tex) · [検証手順](README.md)
+[統合稿 PDF](integrated/paper.pdf) · [LaTeX 原稿一式](integrated/) · [検証手順](integrated/README.md)
 
-PC版Geminiで「ファイルを追加」→「その他のアップロード」→「コードをインポート」を開き、このリポジトリのURLを入力します。改稿したら、最新版を取り込んだ新しいチャットを使います。コードをインポートできない場合は、PDFとLaTeX原稿を添付します。[Gemini公式ヘルプ](https://support.google.com/gemini/answer/16176929?hl=ja)
+PC版Geminiで「ファイルを追加」→「その他のアップロード」→「コードをインポート」を開き、このリポジトリのURLを入力します。改稿したら、最新版を取り込んだ新しいチャットを使います。コードをインポートできない場合は、統合稿 PDF と integrated/ 直下の TeX 6ファイルを添付します。[Gemini公式ヘルプ](https://support.google.com/gemini/answer/16176929?hl=ja)
 
 ```text
-このリポジトリの paper.tex を推敲してください。README.md の再現手順を起点に、本文の定理、証明、計算結果を関連するファイルと照合してください。
+integrated/paper.tex と、そこから読み込まれる TeX ファイルを含む統合稿を推敲してください。integrated/README.md の再現手順を起点に、本文の定理、証明、計算結果を関連するファイルと照合してください。
 
 1. 結論に影響する指摘から先に挙げてください。節・定理番号、根拠にしたファイルや式、修正が必要な理由を書いてください。
 2. 英文、構成、用語の改善には、置換できる英語LaTeX案を添えてください。定理の仮定、結論、引用、著者情報は原稿に従ってください。

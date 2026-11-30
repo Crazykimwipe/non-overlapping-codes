@@ -1,10 +1,10 @@
-# 非重複符号は、どの長さでどれだけ作れるか
+# 非重複符号の鋭い漸近評価と厳密なアルファベット閾値
 
-[論文PDF](paper.pdf) · [Geminiで推敲](REVIEW.md) · [この版の DOI](https://doi.org/10.5281/zenodo.24690063) · [English](README.md) · [先行研究と原文](related-work.md)
+[統合稿 PDF](integrated/paper.pdf) · [TeX と検証手順](integrated/README.md) · [Gemini でレビュー](REVIEW.md) · [English](README.md)
 
-[統合稿 PDF](integrated/paper.pdf) · [TeX と検証手順](integrated/README.md)
+語長を伸ばしたときの最大符号サイズの先頭定数と、語長を固定したときに単純な分割符号が最適になる最小のアルファベット閾値を決定します。長さ7・8では、閾値未満のすべてのアルファベットについて最大値も求めました。
 
-全語長での漸近構成、最小アルファベット閾値、長さ7・8の全例外分類を、cs.IT の投稿候補1本にまとめました。
+先行公開版の構成論文は [PDF](paper.pdf) と [Zenodo](https://doi.org/10.5281/zenodo.24690063) で読めます。[先行研究との比較](related-work.md)
 
 ## 関連論文
 
@@ -35,7 +35,7 @@ $$
 | 1,448 | 0.18334637 | 0.17540060 |
 | 5,792 | 0.18379238 | 0.17464414 |
 
-第4節の一様構成は **すべての $n\ge4096$、$q\ge2$** に同じ誤差定数で適用できます。第6節では、辞書順で同じ接頭辞をもつ語が連続することを使い、末尾から除外すべき語を重複なく数えます。
+統合稿第2.3節の一様構成は **すべての $n\ge4096$、$q\ge2$** に同じ誤差定数で適用できます。第3節では、辞書順で同じ接頭辞をもつ語が連続することを使い、末尾から除外すべき語を重複なく数えます。
 
 [初版](https://doi.org/10.5281/zenodo.24688725)の第7節で扱った有限問題は、整数による全計算を本文に収めた独立ノートにしました。新たに、漸近式の二次項と、古典的な構成が最適になり得る長さを扱う論文も公開しています。[アルファベットの閾値・長さ7と8](https://github.com/Crazykimwipe/non-overlapping-code-thresholds) · [二次項の論文](https://github.com/Crazykimwipe/non-overlapping-codes-second-order)
 
@@ -53,6 +53,6 @@ python uniform.py 256 4096
 python length-seven/verify.py
 ```
 
-有限例の接頭辞・接尾辞の全比較、別の公式による語数の再計算、長さ 7 の整数最適化を含みます。目印の条件から非重複性が従う部分は Lean 4.19.0 でも形式化しました。漸近評価の証明は論文第3・4節にあります。[Lean 証明](formal/MarkerNonOverlap.lean)
+有限例の接頭辞・接尾辞の全比較、別の公式による語数の再計算、長さ 7 の整数最適化を含みます。目印の条件から非重複性が従う部分は Lean 4.19.0 でも形式化しました。漸近評価の証明は統合稿第2節にあります。[Lean 証明](formal/MarkerNonOverlap.lean)
 
-発案・公開は独立研究者の Naoki Yoshida（GitHub 名義 Crazykimwipe）、構成・証明・実装・論文作成は OpenAI Codex が担当しました。
+著者は Naoki Yoshida です。証明・計算・本文の責任は著者が負います。AI の用途は統合稿の謝辞に記載しています。

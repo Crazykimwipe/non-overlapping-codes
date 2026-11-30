@@ -1,10 +1,10 @@
-# Non-overlapping codes at every block length
+# Non-overlapping codes: sharp asymptotics and exact alphabet thresholds
 
-[Paper (PDF)](paper.pdf) · [Review with Gemini](REVIEW.md) · [Version DOI](https://doi.org/10.5281/zenodo.24690063) · [日本語](README.ja.md) · [Prior results and the published question](related-work.md)
+[Combined manuscript (PDF)](integrated/paper.pdf) · [LaTeX and verification instructions](integrated/README.md) · [Review with Gemini](REVIEW.md) · [日本語](README.ja.md)
 
-[Combined manuscript (PDF)](integrated/paper.pdf) · [LaTeX and verification instructions](integrated/README.md)
+The paper determines the leading constant for the maximum code size as word length grows and the least alphabet threshold for optimality of a split code at each fixed length. At lengths seven and eight it gives the maximum for every alphabet below the threshold as well.
 
-The cs.IT submission candidate combines the all-length construction, the exact alphabet threshold, and the complete classifications at lengths seven and eight.
+The earlier construction paper is available as a [PDF](paper.pdf) and on [Zenodo](https://doi.org/10.5281/zenodo.24690063). [Prior results and the published question](related-work.md)
 
 ## Companion papers
 
@@ -44,7 +44,7 @@ python length-seven/verify.py
 
 The first checker literally compares all proper prefixes and suffixes in 56 small codes, then checks exact counts against an independent binomial sum. The uniform checker enumerates small marker pools and verifies both their counts and the resulting codes. The length-seven checker combines exact rational bounds with integer optimization. The worked examples in the paper use integer counts before rounding.
 
-Lean 4.19.0 checks the general implication from the marker conditions to non-overlap. The counting arguments and limiting estimates are proved in Sections 3 and 4 of the paper. With Elan installed, run
+Lean 4.19.0 checks the general implication from the marker conditions to non-overlap. The counting arguments and limiting estimates are proved in Sections 2 and 3 of the combined manuscript. With Elan installed, run
 
 ```sh
 cd formal
@@ -53,4 +53,4 @@ lean -DwarningAsError=true MarkerNonOverlap.lean
 
 The length-seven result outlined in the [first edition](https://doi.org/10.5281/zenodo.24688725) now has a standalone proof with its full finite computation printed in the note. A further paper derives a positive logarithmic correction and studies the lengths at which the classical code can be optimal. [Alphabet thresholds and finite notes](https://github.com/Crazykimwipe/non-overlapping-code-thresholds) · [Second-order bounds](https://github.com/Crazykimwipe/non-overlapping-codes-second-order)
 
-Naoki Yoshida, an independent researcher, initiated the project and publishes it under the GitHub handle Crazykimwipe. OpenAI Codex developed the constructions, mathematical arguments, software and manuscript. The acknowledgments describe its role.
+Naoki Yoshida is the author and takes responsibility for the proofs, computations, and text. The acknowledgments in the combined manuscript describe the use of AI tools.

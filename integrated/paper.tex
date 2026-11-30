@@ -31,15 +31,16 @@
 
 \begin{abstract}
 Let $S_n(q)$ be the maximum size of a non-overlapping code of length
-$n$ on $q$ letters. For each fixed $q\ge2$ and every sufficiently large $n$, we
-construct a code $\C$ whose normalized size $n|\C|/q^n$ equals $(q-1)/(q\ee)+O_q((\log n)/n)$. Together with Blackburn's
-upper bound this determines the limit of $nS_n(q)/q^n$.
-Choosing the markers from a larger pool makes the error bound for
-the construction uniform in $q$. For fixed $n$, we determine the least
-$q_0(n)$ such that a code $I^{n-1}J$ from a partition of the alphabet
-is optimal for every $q\ge q_0(n)$. The threshold is $2$ for
+$n$ over a $q$-letter alphabet. By varying the number of markers of
+a common length, we explicitly construct codes $\C$ with normalized
+size $n|\C|/q^n=(q-1)/(q\ee)+O((\log n)/n)$ at every sufficiently
+large length, uniformly over $q\ge2$. For each fixed $q$, Blackburn's
+upper bound then gives $\lim_{n\to\infty}nS_n(q)/q^n=(q-1)/(q\ee)$.
+For fixed $n$, we determine the least alphabet size $q_0(n)$ such that
+for every $q\ge q_0(n)$ some partition $I\sqcup J$ of the alphabet
+gives an optimal code $I^{n-1}J$. This threshold is $2$ for
 $2\le n\le4$ and $(n-1)(\lfloor n/2\rfloor-1)$ for $n\ge5$.
-At lengths seven and eight we also determine the maximum at every
+At lengths seven and eight we also determine $S_n(q)$ for every
 alphabet size below the threshold.
 \end{abstract}
 
@@ -332,7 +333,11 @@ maxima. The source and instructions are available at
 in Section~\ref{sec:markers} imply the non-overlapping property.
 
 \section*{Acknowledgments}
-OpenAI Codex assisted with exploring proof ideas, implementing verification scripts, and drafting the manuscript. Claude Sonnet reviewed an earlier draft of the marker construction, and Gemini assisted with copyediting. I take full responsibility for the proofs, computations, and text.
+I used OpenAI Codex to develop the proofs, implement the verification
+programs, and draft and revise the manuscript. Claude Sonnet~5.5
+reviewed an earlier draft of the marker construction, and Gemini
+assisted with copyediting. I take full responsibility for the proofs,
+computations, and text.
 
 \begin{thebibliography}{99}\small\raggedright
 \bibitem{blackburn15} S.~R. Blackburn, Non-overlapping codes,
